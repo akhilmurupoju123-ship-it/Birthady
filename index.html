@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Panda 🎮🐼</title>
+
+<style>
+/* Cake */
+
+.cake-box{
+
+position:absolute;
+bottom:30px;
+font-size:55px;
+cursor:pointer;
+
+background:rgba(255,255,255,.2);
+padding:15px 30px;
+border-radius:25px;
+
+animation:pulse 2s infinite;
+
+}
+
+.cake-box p{
+
+font-size:14px;
+margin-top:5px;
+
+}
+
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.1);
+}
+
+}
+
+
+/* Surprise */
+
+.surprise{
+
+display:none;
+
+position:absolute;
+top:20px;
+
+background:rgba(255,255,255,.25);
+
+padding:20px;
+
+border-radius:20px;
+
+font-size:20px;
+
+animation:pop 1s;
+
+}
+
+
+@keyframes pop{
+
+from{
+transform:scale(0);
+}
+
+to{
+transform:scale(1);
+}
+
+}
+
+
+/* Heart explosion */
+
+@keyframes explode{
+
+from{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+
+to{
+
+transform:
+translateY(-300px)
+translateX(calc(-100px + 200px * random()));
+
+opacity:0;
+
+}
+
+}
+
+
+/* Extra floating hearts */
+
+.hearts span{
+
+position:absolute;
+font-size:30px;
+animation:heartFloat 6s infinite;
+
+}
+
+
+.hearts span:nth-child(1){left:15%;animation-delay:1s;}
+.hearts span:nth-child(2){left:40%;animation-delay:3s;}
+.hearts span:nth-child(3){left:65%;animation-delay:2s;}
+.hearts span:nth-child(4){left:85%;animation-delay:4s;}
+
+
+@keyframes heartFloat{
+
+from{
+top:100%;
+}
+
+to{
+top:-20%;
+}
+
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:
+    linear-gradient(135deg,#ff9acb,#ff5fa2,#ffb6d9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* Gamer background glow */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#fff;
+    opacity:.15;
+    filter:blur(100px);
+    border-radius:50%;
+}
+
+
+/* Main card */
+
+.container{
+    position:relative;
+    width:90%;
+    max-width:800px;
+    height:500px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    border:2px solid rgba(255,255,255,.3);
+    box-shadow:0 0 40px rgba(255,0,120,.5);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+
+    animation:appear 2s ease;
+}
+
+
+@keyframes appear{
+
+from{
+    opacity:0;
+    transform:scale(.5);
+}
+
+to{
+    opacity:1;
+    transform:scale(1);
+}
+
+}
+
+
+/* Panda */
+
+.panda{
+    font-size:90px;
+    animation:bounce 2s infinite;
+}
+
+
+@keyframes bounce{
+
+50%{
+    transform:translateY(-15px);
+}
+
+}
+
+
+/* Birthday text */
+
+h1{
+
+font-size:55px;
+margin:20px;
+
+background:linear-gradient(90deg,#fff,#ffe4f1);
+-webkit-background-clip:text;
+color:transparent;
+
+animation:shine 3s infinite;
+
+}
+
+
+@keyframes shine{
+
+0%{
+filter:brightness(1);
+}
+
+50%{
+filter:brightness(2);
+}
+
+100%{
+filter:brightness(1);
+}
+
+}
+
+
+.subtitle{
+
+font-size:22px;
+letter-spacing:2px;
+
+}
+
+
+
+/* Gaming icons */
+
+.game-icons{
+
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+
+}
+
+
+.icon{
+
+position:absolute;
+font-size:35px;
+animation:float 8s infinite linear;
+
+}
+
+
+@keyframes float{
+
+from{
+transform:translateY(600px) rotate(0deg);
+}
+
+to{
+transform:translateY(-700px) rotate(360deg);
+}
+
+}
+
+
+.icon:nth-child(1){
+left:10%;
+animation-delay:0s;
+}
+
+.icon:nth-child(2){
+left:30%;
+animation-delay:2s;
+}
+
+.icon:nth-child(3){
+left:70%;
+animation-delay:4s;
+}
+
+.icon:nth-child(4){
+left:85%;
+animation-delay:1s;
+}
+
+
+#intro{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9acb,#ff5fa2,#ffb6d9);
+z-index:9999;
+}
+
+.intro-panda{
+font-size:140px;
+animation:bounce 1.5s infinite;
+}
+
+#typing{
+margin-top:25px;
+font-size:40px;
+font-weight:bold;
+text-align:center;
+min-height:60px;
+}
+
+#tapText{
+margin-top:40px;
+font-size:22px;
+display:none;
+animation:pulse 1.5s infinite;
+}
+
+#mainPage{
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+</style>
+
+</head>
+
+
+<body>
+<body>
+
+<!-- Opening Screen -->
+
+<div id="intro">
+
+    <div class="intro-panda">🐼</div>
+
+    <div id="typing"></div>
+
+    <div id="tapText">✨ Tap anywhere to continue ✨</div>
+
+</div>
+
+
+<!-- Main Website -->
+<div id="mainPage" style="display:none;">
+
+
+<div class="game-icons">
+
+<div class="icon">🎮</div>
+<div class="icon">⭐</div>
+<div class="icon">💗</div>
+<div class="icon">🏆</div>
+
+</div>
+
+
+<div class="container">
+
+<div class="panda">🐼</div>
+
+<h1>Happy Birthday Panda 🎂</h1>
+
+<p class="subtitle">
+To Chudail Clash of Clans gamer 💕
+</p>
+
+<p style="margin-top:20px;font-size:18px;">
+A special surprise awaits...
+</p>
+
+</div>
+
+
+<!-- Cake -->
+<div class="cake-box" onclick="cutCake()">
+🎂
+<p>Click the cake 🕯️</p>
+</div>
+
+
+<!-- Surprise -->
+<div class="surprise" id="surprise">
+
+🐼💖 Happy Birthday Panda! 💖🐼
+
+<br>
+
+You are Clash Gamer 👑🎮
+
+<br>
+
+Keep smiling and winning battles per humse to haarna hoga panda ⭐
+
+</div>
+
+
+<div class="hearts">
+<span>💗</span>
+<span>💖</span>
+<span>✨</span>
+<span>💕</span>
+</div>
+
+</div>
+
+<script>
+const text = "Happy Birthday Panda! 🎉";
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,80);
+
+}else{
+
+document.getElementById("tapText").style.display="block";
+
+}
+
+}
+
+typeWriter();
+
+document.getElementById("intro").addEventListener("click",function(){
+
+document.getElementById("intro").style.display="none";
+
+document.getElementById("mainPage").style.display="flex";
+
+});
+
+
+function cutCake(){
+
+document.querySelector(".surprise").style.display="block";
+
+for(let i=0;i<30;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💗";
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="50%";
+heart.style.fontSize="30px";
+heart.style.animation="explode 2s forwards";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},2000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
